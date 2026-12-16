@@ -85,5 +85,7 @@ label.s output { text-align: right; font-variant-numeric: tabular-nums; }
   label.s { grid-template-columns: 1fr 52px; gap: 0 12px; }
   label.s span { grid-column: 1 / -1; }
 }
-a.note { display: block; margin: 16px 0; }
-a.note img { width: 100%; display: block; border: 1px solid var(--line); }
+a.note { display: block; margin: 16px 0; border: 1px solid var(--line); }
+a.note img { width: 100%; display: block; mix-blend-mode: multiply; }
+/* flip the paper to dark, then turn the hues back so colored ink keeps its color */
+.night a.note img { filter: invert(1) hue-rotate(180deg) contrast(1.1); mix-blend-mode: screen; }
