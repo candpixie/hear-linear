@@ -1,0 +1,16 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.75in,top=0.65in,bottom=0.65in]{geometry}
+\usepackage{amsmath,amssymb,xcolor,array,enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{matcha}{HTML}{55703F}
+\definecolor{line}{HTML}{B9C7A6}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{plain}
+\newcommand{\pg}[3]{{\color{matcha}\Large\bfseries #1. #2}\hfill{\small\color{matcha}#3}\par\nopagebreak\vspace{1pt}{\color{line}\hrule height 1pt}\nopagebreak\vspace{5pt}}
+\newcommand{\work}[1]{\par{\fboxrule=0.8pt\fboxsep=0pt\fcolorbox{line}{white}{\begin{minipage}[t][#1][t]{\dimexpr\linewidth-1.6pt}\mbox{}\end{minipage}}}\par}
+\newcommand{\vv}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\blank}{\underline{\hspace{2.4cm}}}
+\setlist[enumerate]{label=(\alph*),itemsep=5pt,topsep=2pt,leftmargin=*}

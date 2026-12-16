@@ -1,0 +1,185 @@
+\input{preamble.tex}
+\begin{document}
+\pg{1}{Chords are vectors}{count rule, span, basis}
+Use four notes as the slots: (C, E, G, B). A chord gets 1 for each note it has.
+
+C major $=(1,1,1,0)$\qquad E minor $=(0,1,1,1)$\qquad Cmaj7 $=(1,1,1,1)$
+\begin{enumerate}
+\item Are C major and E minor independent? \blank
+\item Can those two chords span $\mathbb R^4$? Why, in five words? \blank
+\item Is Cmaj7 in span\{C major, E minor\}? Solve for the weights.
+\end{enumerate}
+\work{4.6cm}
+\begin{enumerate}[resume]
+\item \{C major, E minor, Cmaj7\}: independent? \blank\quad basis for $\mathbb R^4$? \blank\quad dimension of the span? \blank
+\item Someone plays 5 different chords in this $\mathbb R^4$. Can they be independent? \blank
+\item Now use all 12 notes, $\mathbb R^{12}$. The 7 triads of C major are independent. Dimension of their span? \blank\quad Do they span $\mathbb R^{12}$? \blank
+\item Write the count rule for $k$ vectors in $\mathbb R^n$: $k>n$, $k<n$, $k=n$.
+\end{enumerate}
+\work{5cm}
+\newpage
+
+\pg{2}{Which musical sets are subspaces?}{subspace, dimension}
+Test zero first. Then adding, then scaling. Dimension = slots minus independent rules.
+\begin{enumerate}
+\item Three pitches $(x,y,z)$ with $y$ exactly halfway between: $x-2y+z=0$. Subspace? \blank\ dim? \blank
+\item Four volume changes that cancel: $a+b+c+d=0$. Subspace? \blank\ dim? \blank
+\item Four volumes that total 10: $a+b+c+d=10$. Subspace? \blank
+\item Loudness pairs $(a,b)$ with $a\ge 0$, $b\ge 0$. Subspace? \blank\ Which test fails? \blank
+\item Pitch slides $p(t)$ in $P_3$ that start at 0, so $p(0)=0$. Subspace? \blank\ dim? \blank
+\item How similar 3 sounds are to each other, as a \textbf{symmetric} $3\times3$ matrix. dim? \blank
+\item Same, but symmetric $3\times3$ with zeros on the diagonal. dim? \blank
+\end{enumerate}
+Find a basis for the set in (a). Then explain what $(1,1,1)$ does to three pitches.
+\work{8.8cm}
+\newpage
+
+\pg{3}{Why a song in a new key is the same song}{linear T, kernel, rank-nullity}
+A melody is a list of pitches in semitones. Your ear mostly keeps the \textbf{steps between} notes.
+
+Circle the linear ones. Quick kill: is $T(\vec 0)=\vec 0$? Any product, square, or absolute value?
+\begin{enumerate}
+\item Move up 5 semitones: $T(x,y,z)=(x+5,\,y+5,\,z+5)$\hfill linear\quad not
+\item Flip upside down: $T(x,y,z)=(-x,-y,-z)$\hfill linear\quad not
+\item Steps between notes: $T(x,y,z)=(y-x,\;z-y)$\hfill linear\quad not
+\item Ring modulator: $T(x,y)=(xy,\;x)$\hfill linear\quad not
+\item Rectifier: $T(x,y)=(|x|,|y|)$\hfill linear\quad not
+\item Mid/side stereo: $T(L,R)=(L+R,\;L-R)$\hfill linear\quad not
+\end{enumerate}
+For (c): write the standard matrix. $T:\mathbb R^n\to\mathbb R^m$ with $n=$ \blank, $m=$ \blank. Find the kernel, the rank, and check rank-nullity. What does the kernel mean in music?
+\work{7cm}
+For (f): standard matrix, determinant, invertible?
+\work{3cm}
+\newpage
+
+\pg{4}{Sort the equations}{separable, linear}
+Separable: $y'=f(t)\,g(y)$. Linear: $y$ and $y'$ only to the first power, never inside anything. Circle all that apply.
+\begin{enumerate}
+\item A note dying out: $y'=-2y$\hfill separable\quad linear\quad neither
+\item Tension chasing a rising line: $y'=t-y$\hfill separable\quad linear\quad neither
+\item Excitement feeding itself: $y'=y^2\cos t$\hfill separable\quad linear\quad neither
+\item Learning a piece: $y'=0.1\,y(10-y)$\hfill separable\quad linear\quad neither
+\item $t\,y'+y=\sin t$\hfill separable\quad linear\quad neither
+\item $y'=t+y^2$\hfill separable\quad linear\quad neither
+\item $y'=e^{t+y}$\hfill separable\quad linear\quad neither
+\end{enumerate}
+Solve (b) with $y(0)=3$. Use an integrating factor.
+\work{6cm}
+Solve (c) with $y(0)=\tfrac12$. Give $y$ by itself.
+\work{5cm}
+\newpage
+
+\pg{5}{Name that model}{decay, logistic, predator-prey, resonance}
+\begin{enumerate}
+\item \textbf{Memory for a tune.} $M'=-kM$. It halves every 5 minutes and starts at 20. Find $k$ and $M(15)$.
+\end{enumerate}
+\work{3.6cm}
+\begin{enumerate}[resume]
+\item \textbf{A song going viral.} $L'=0.4L\left(1-\dfrac{L}{900}\right)$. Name: \blank\\[4pt]
+Long run if $L(0)=30$? \blank\quad if $L(0)=1200$? \blank\quad Growing fastest at $L=$ \blank
+\item \textbf{Owls and mice.} $x'=-2x+xy,\quad y'=3y-xy$. Name: \blank\\[4pt]
+Predator is \blank\quad Nonlinear because of \blank\quad Equilibrium that isn't $(0,0)$:
+\end{enumerate}
+\work{3.2cm}
+\begin{enumerate}[resume]
+\item \textbf{Singing at a wine glass.} Resonance, yes or no?\\[4pt]
+$x''+16x=3\cos 4t$ \blank\qquad $x''+16x=3\cos 5t$ \blank\\[6pt]
+$x''+49x=F_0\cos\omega t$ resonates at $\omega=$ \blank
+\item With resonance and no damping, what happens to the size of $x(t)$? Which term causes it?
+\end{enumerate}
+\work{2.8cm}
+\newpage
+
+\pg{6}{A plucked string}{second order, long run}
+$y''+6y'+25y=0$: the $6y'$ is damping, the $25y$ is the string pulling back.
+\begin{enumerate}
+\item Find the roots and the general solution.
+\item Solve with $y(0)=2$, $y'(0)=2$. (Product rule on $y'$.)
+\end{enumerate}
+\work{7cm}
+\begin{enumerate}[resume]
+\item Match each string to: rings forever / rings and fades / fades with no ringing. Write each general solution.\\[4pt]
+$y''+25y=0$\qquad\qquad $y''+10y'+25y=0$\qquad\qquad $y''+6y'+5y=0$
+\end{enumerate}
+\work{5cm}
+\begin{enumerate}[resume]
+\item Let $x_1=y$, $x_2=y'$. Write the first string as $\vec x\,'=A\vec x$. Compare the eigenvalues of $A$ to your roots.
+\end{enumerate}
+\work{3.6cm}
+\newpage
+
+\pg{7}{Two drummers lock in}{real eigenvalues, IVP, long run}
+$x_1,x_2$ = how far ahead of the beat each drummer is. Each one drifts toward the other:
+\[\vec x\,'=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}\vec x,\qquad \vec x(0)=\vv{6\\2}\]
+\begin{enumerate}
+\item Eigenvalues and eigenvectors.
+\item General solution, then use $\vec x(0)$.
+\end{enumerate}
+\work{10.2cm}
+\begin{enumerate}[resume]
+\item As $t\to\infty$, $\vec x\to$ \blank. Are they together? Are they \textbf{on the beat}?
+\item Which eigenvector is ``we agree'' and which is ``we disagree''? What does each eigenvalue do to it?
+\item Is $A$ invertible? Answer from the eigenvalues only.
+\end{enumerate}
+\work{4.2cm}
+\newpage
+
+\pg{8}{A tone that rings and fades}{complex eigenvalues}
+\[\vec x\,'=\begin{pmatrix}-1&-2\\2&-1\end{pmatrix}\vec x,\qquad \vec x(0)=\vv{3\\1}\]
+\begin{enumerate}
+\item Find the eigenvalues. Which part sets the fade? Which part sets the pitch?
+\item Find an eigenvector for $\lambda=-1+2i$. Split it as $\vec p+i\vec q$.
+\end{enumerate}
+\work{6cm}
+\begin{enumerate}[resume]
+\item Write $\vec x_1$ and $\vec x_2$ using $\vec x_1=e^{\alpha t}(\cos\beta t\,\vec p-\sin\beta t\,\vec q)$ and $\vec x_2=e^{\alpha t}(\sin\beta t\,\vec p+\cos\beta t\,\vec q)$. Then solve the IVP.
+\end{enumerate}
+\work{6.8cm}
+\begin{enumerate}[resume]
+\item Long run? \blank\\[4pt] If both $-1$s became $0$? \blank\quad If both became $+1$? \blank
+\end{enumerate}
+\newpage
+
+\pg{9}{Envelopes and vibrato}{Laplace}
+Use only the transforms of $1,\ t^n,\ e^{at},\ \cos bt,\ \sin bt$ and $\mathcal L[y']=sY-y(0)$. Remember: \textbf{sine needs $b$ on top.}
+\begin{enumerate}
+\item $\mathcal L[4\sin 3t]=$ \blank\qquad\quad (b)\ $\mathcal L^{-1}\!\left[\dfrac{5}{s^2+9}\right]=$ \blank
+\item[(c)] $\mathcal L^{-1}\!\left[\dfrac{2s+8}{s^2+4}\right]=$ \blank\qquad (d)\ $\mathcal L^{-1}\!\left[\dfrac{6}{s^3}\right]=$ \blank
+\item[(e)] Shift it: $\mathcal L^{-1}\!\left[\dfrac{3}{(s+1)^2+9}\right]=$ \blank\quad $\mathcal L^{-1}\!\left[\dfrac{1}{(s+2)^2}\right]=$ \blank
+\end{enumerate}
+\textbf{Synth attack.} You press a key and the volume climbs: $y'+2y=6$, $y(0)=0$. Solve with Laplace. What volume does it settle at?
+\work{5.6cm}
+\textbf{A filter hears a sine.} $y'+y=5\sin 2t$, $y(0)=0$. Solve with Laplace. Which part dies out?
+\work{8cm}
+\newpage
+
+\pg{10}{One eigenvector short}{repeated eigenvalue, defective}
+A string damped just enough that it never wobbles gives a matrix like this:
+\[\vec x\,'=\begin{pmatrix}-3&1\\-1&-1\end{pmatrix}\vec x\]
+\begin{enumerate}
+\item Find the eigenvalue. am $=$ \blank\quad gm $=$ \blank\quad Defective? \blank
+\item Find $\vec k$ with $(A-\lambda I)\vec k=\vec 0$, then $\vec p$ with $(A-\lambda I)\vec p=\vec k$.
+\item Write the general solution.
+\end{enumerate}
+\work{10.5cm}
+\begin{enumerate}[resume]
+\item Show the two solutions are independent. (Determinant at $t=0$ is enough.)
+\item Long run? There's a $t$ in there. Why doesn't it blow up?
+\end{enumerate}
+\work{4.2cm}
+\newpage
+
+\pg{11}{Sound in one ear}{nonhomogeneous system, variation of parameters}
+Two linked cells, one per ear. Each leaks and gets a push from the other. A steady sound plays in ear 1 only:
+\[\vec x\,'=\begin{pmatrix}-2&1\\1&-2\end{pmatrix}\vec x+\vv{4\\0}\]
+\begin{enumerate}
+\item Solve the homogeneous part and write $\Phi$.
+\item $\vec x_p=\Phi\int\Phi^{-1}\vec f\,dt$. Go in order: $\Phi^{-1}$, times $\vec f$, integrate, times $\Phi$.
+\end{enumerate}
+\work{13cm}
+\begin{enumerate}[resume]
+\item General solution \blank\blank\quad Where do both cells settle? \blank
+\item Check it: is $A\vec x_p+\vec f=\vec 0$? Ear 2 got no sound. Why isn't it 0?
+\end{enumerate}
+\work{2.4cm}
+\end{document}
