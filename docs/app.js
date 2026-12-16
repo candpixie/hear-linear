@@ -159,6 +159,53 @@ function score(page) {
   return right + " of " + graded + " first try";
 }
 
+// Twelve workbooks with different numbers. Each click opens one you haven't had yet.
+const VERSIONS = 12;
+
+function pdf(kind, version) {
+  return version === 1 ? kind + ".pdf" : "versions/" + kind + "-" + version + ".pdf";
+}
+
+function workbooks() {
+  const box = kit.el("div");
+  const line = kit.el("p", "", "Rather write by hand? ");
+  const open = kit.el("a", "", "Get a workbook");
+  const keys = kit.el("p");
+  open.target = "_blank";
+  line.append(open, ". Every click gives you new numbers.");
+  box.append(line, keys);
+
+  function ready() {
+    let left = saved.deck || [];
+    if (!left.length) {
+      for (let v = 1; v <= VERSIONS; v++) {
+        if (v !== saved.version) {
+          left.push(v);
+        }
+      }
+      saved.deck = left;
+    }
+    open.dataset.version = left[Math.floor(Math.random() * left.length)];
+    open.href = pdf("workbook", Number(open.dataset.version));
+    keys.innerHTML = saved.version
+      ? "You have version " + saved.version + '. When you finish a page, here is <a target="_blank" href="' + pdf("key", saved.version) + '">its key</a>.'
+      : "";
+  }
+
+  open.addEventListener("click", function () {
+    const version = Number(open.dataset.version);
+    saved.version = version;
+    saved.deck = saved.deck.filter(function (v) {
+      return v !== version;
+    });
+    save();
+    // wait so this click still opens the version it was pointing at
+    setTimeout(ready, 0);
+  });
+  ready();
+  return box;
+}
+
 function home() {
   main.append(kit.el("h1", "", "Linear algebra you can hear"));
   main.append(kit.el("p", "", "Play with the sound, then do the math. Keep paper next to you."));
@@ -169,7 +216,7 @@ function home() {
     list.append(li);
   });
   main.append(list);
-  main.append(kit.el("p", "", 'Rather write by hand? <a href="workbook.pdf">Print the workbook</a>. The <a href="key.pdf">key</a> is separate.'));
+  main.append(workbooks());
   main.append(kit.el("p", "", "The stories are simplified. They are here to make the math stick, not to explain how hearing really works."));
 }
 

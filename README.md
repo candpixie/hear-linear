@@ -39,6 +39,14 @@ The stories are simplified toy models. They are not claims about how hearing or 
 
 ## Build
 
+There are 12 versions with different numbers. Version 1 is `workbook.tex`. This builds the other 11 and checks their answers:
+
+```
+uv run --with sympy python make_versions.py
+```
+
+Version 1:
+
 ```
 pdflatex workbook.tex
 pdflatex key.tex
