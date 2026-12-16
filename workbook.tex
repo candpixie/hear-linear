@@ -1,6 +1,9 @@
 \input{preamble.tex}
 \begin{document}
+{\LARGE Linear algebra you can hear}\par
+{\large Candy Xie}\par\vspace{6pt}
 \pg{1}{Chords are vectors}{count rule, span, basis}
+\hear{chords}
 Use four notes as the slots: (C, E, G, B). A chord gets 1 for each note it has.
 
 C major $=(1,1,1,0)$\qquad E minor $=(0,1,1,1)$\qquad Cmaj7 $=(1,1,1,1)$
@@ -20,6 +23,7 @@ C major $=(1,1,1,0)$\qquad E minor $=(0,1,1,1)$\qquad Cmaj7 $=(1,1,1,1)$
 \newpage
 
 \pg{2}{Which musical sets are subspaces?}{subspace, dimension}
+\hear{subspaces}
 Test zero first. Then adding, then scaling. Dimension = slots minus independent rules.
 \begin{enumerate}
 \item Three pitches $(x,y,z)$ with $y$ exactly halfway between: $x-2y+z=0$. Subspace? \blank\ dim? \blank
@@ -35,6 +39,7 @@ Find a basis for the set in (a). Then explain what $(1,1,1)$ does to three pitch
 \newpage
 
 \pg{3}{Why a song in a new key is the same song}{linear T, kernel, rank-nullity}
+\hear{transpose}
 A melody is a list of pitches in semitones. Your ear mostly keeps the \textbf{steps between} notes.
 
 Circle the linear ones. Quick kill: is $T(\vec 0)=\vec 0$? Any product, square, or absolute value?
@@ -53,6 +58,7 @@ For (f): standard matrix, determinant, invertible?
 \newpage
 
 \pg{4}{Sort the equations}{separable, linear}
+\hear{sort}
 Separable: $y'=f(t)\,g(y)$. Linear: $y$ and $y'$ only to the first power, never inside anything. Circle all that apply.
 \begin{enumerate}
 \item A note dying out: $y'=-2y$\hfill separable\quad linear\quad neither
@@ -70,6 +76,7 @@ Solve (c) with $y(0)=\tfrac12$. Give $y$ by itself.
 \newpage
 
 \pg{5}{Name that model}{decay, logistic, predator-prey, resonance}
+\hear{models}
 \begin{enumerate}
 \item \textbf{Memory for a tune.} $M'=-kM$. It halves every 5 minutes and starts at 20. Find $k$ and $M(15)$.
 \end{enumerate}
@@ -82,7 +89,7 @@ Predator is \blank\quad Nonlinear because of \blank\quad Equilibrium that isn't 
 \end{enumerate}
 \work{3.2cm}
 \begin{enumerate}[resume]
-\item \textbf{Singing at a wine glass.} Resonance, yes or no?\\[4pt]
+\item \textbf{Singing at a wine glass.} (Hear it: \href{https://\site/\#resonance}{\site/\#resonance}) Resonance, yes or no?\\[4pt]
 $x''+16x=3\cos 4t$ \blank\qquad $x''+16x=3\cos 5t$ \blank\\[6pt]
 $x''+49x=F_0\cos\omega t$ resonates at $\omega=$ \blank
 \item With resonance and no damping, what happens to the size of $x(t)$? Which term causes it?
@@ -91,6 +98,7 @@ $x''+49x=F_0\cos\omega t$ resonates at $\omega=$ \blank
 \newpage
 
 \pg{6}{A plucked string}{second order, long run}
+\hear{string}
 $y''+6y'+25y=0$: the $6y'$ is damping, the $25y$ is the string pulling back.
 \begin{enumerate}
 \item Find the roots and the general solution.
@@ -109,6 +117,7 @@ $y''+25y=0$\qquad\qquad $y''+10y'+25y=0$\qquad\qquad $y''+6y'+5y=0$
 \newpage
 
 \pg{7}{Two drummers lock in}{real eigenvalues, IVP, long run}
+\hear{drummers}
 $x_1,x_2$ = how far ahead of the beat each drummer is. Each one drifts toward the other:
 \[\vec x\,'=\begin{pmatrix}-1&1\\1&-1\end{pmatrix}\vec x,\qquad \vec x(0)=\vv{6\\2}\]
 \begin{enumerate}
@@ -125,6 +134,7 @@ $x_1,x_2$ = how far ahead of the beat each drummer is. Each one drifts toward th
 \newpage
 
 \pg{8}{A tone that rings and fades}{complex eigenvalues}
+\hear{fade}
 \[\vec x\,'=\begin{pmatrix}-1&-2\\2&-1\end{pmatrix}\vec x,\qquad \vec x(0)=\vv{3\\1}\]
 \begin{enumerate}
 \item Find the eigenvalues. Which part sets the fade? Which part sets the pitch?
@@ -141,6 +151,7 @@ $x_1,x_2$ = how far ahead of the beat each drummer is. Each one drifts toward th
 \newpage
 
 \pg{9}{Envelopes and vibrato}{Laplace}
+\hear{envelopes}
 Use only the transforms of $1,\ t^n,\ e^{at},\ \cos bt,\ \sin bt$ and $\mathcal L[y']=sY-y(0)$. Remember: \textbf{sine needs $b$ on top.}
 \begin{enumerate}
 \item $\mathcal L[4\sin 3t]=$ \blank\qquad\quad (b)\ $\mathcal L^{-1}\!\left[\dfrac{5}{s^2+9}\right]=$ \blank
@@ -154,6 +165,7 @@ Use only the transforms of $1,\ t^n,\ e^{at},\ \cos bt,\ \sin bt$ and $\mathcal 
 \newpage
 
 \pg{10}{One eigenvector short}{repeated eigenvalue, defective}
+\hear{defective}
 A string damped just enough that it never wobbles gives a matrix like this:
 \[\vec x\,'=\begin{pmatrix}-3&1\\-1&-1\end{pmatrix}\vec x\]
 \begin{enumerate}
@@ -170,6 +182,7 @@ A string damped just enough that it never wobbles gives a matrix like this:
 \newpage
 
 \pg{11}{Sound in one ear}{nonhomogeneous system, variation of parameters}
+\hear{ears}
 Two linked cells, one per ear. Each leaks and gets a push from the other. A steady sound plays in ear 1 only:
 \[\vec x\,'=\begin{pmatrix}-2&1\\1&-2\end{pmatrix}\vec x+\vv{4\\0}\]
 \begin{enumerate}
