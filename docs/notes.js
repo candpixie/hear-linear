@@ -42,6 +42,11 @@ const NOTES = {
       "src": "notes/string-1.jpg"
     }
   ],
+  "fade": [
+    {
+      "src": "notes/fade-1.jpg"
+    }
+  ],
   "ears": [
     {
       "src": "notes/ears-1.jpg"
