@@ -1,4 +1,9 @@
 const NOTES = {
+  "poles": [
+    {
+      "src": "notes/poles-1.jpg"
+    }
+  ],
   "envelopes": [
     {
       "src": "notes/envelopes-1.jpg"
@@ -35,6 +40,11 @@ const NOTES = {
   "string": [
     {
       "src": "notes/string-1.jpg"
+    }
+  ],
+  "ears": [
+    {
+      "src": "notes/ears-1.jpg"
     }
   ]
 };
