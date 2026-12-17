@@ -17,6 +17,9 @@ const NOTES = {
   "transpose": [
     {
       "src": "notes/transpose-1.jpg"
+    },
+    {
+      "src": "notes/transpose-2.jpg"
     }
   ],
   "sort": [
