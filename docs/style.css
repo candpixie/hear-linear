@@ -89,3 +89,4 @@ a.note { display: block; margin: 16px 0; border: 1px solid var(--line); }
 a.note img { width: 100%; display: block; mix-blend-mode: multiply; }
 /* flip the paper to dark, then turn the hues back so colored ink keeps its color */
 .night a.note img { filter: invert(1) hue-rotate(180deg) contrast(1.1); mix-blend-mode: screen; }
+p.allnotes { font-size: 1.15em; margin: 8px 0 28px; }

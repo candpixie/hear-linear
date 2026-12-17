@@ -215,9 +215,46 @@ function home() {
     li.innerHTML = '<a href="#' + p.id + '"><span>' + (i + 1) + "</span><b>" + p.title + "</b><span>" + score(p) + "</span><small>" + p.topics + "</small></a>";
     list.append(li);
   });
+  const all = kit.el("p", "allnotes");
+  all.innerHTML = '<a href="#notes">Start with my handwritten notes, all in one place</a>';
+  main.append(all);
   main.append(list);
   main.append(workbooks());
   main.append(kit.el("p", "", "The stories are simplified. They are here to make the math stick, not to explain how hearing really works."));
+}
+
+function allNotes() {
+  document.title = "All my notes";
+  main.append(kit.el("h1", "", "All my handwritten notes"));
+  main.append(kit.el("p", "", "Every page of notes, in topic order. Tap a title to play with that topic."));
+  let count = 0;
+  PAGES.forEach(function (p, n) {
+    const notes = NOTES[p.id] || [];
+    if (!notes.length) {
+      return;
+    }
+    const h = kit.el("h2");
+    h.innerHTML = '<a href="#' + p.id + '">' + (n + 1) + ". " + p.title + "</a>";
+    main.append(h);
+    main.append(kit.el("p", "", "<small>" + p.topics + "</small>"));
+    notes.forEach(function (note, i) {
+      const link = kit.el("a", "note");
+      const img = kit.el("img");
+      link.href = note.src;
+      img.src = note.src;
+      img.alt = "Handwritten notes on " + p.topics + ", page " + (i + 1);
+      link.append(img);
+      main.append(link);
+      count += 1;
+    });
+  });
+  if (!count) {
+    main.append(kit.el("p", "", "No notes yet."));
+  }
+  const nav = kit.el("div", "next");
+  nav.append(kit.el("div", "", '<a href="#">all pages</a>'));
+  main.append(nav);
+  math(main);
 }
 
 function show() {
@@ -229,6 +266,10 @@ function show() {
     return p.id === id;
   });
   window.scrollTo(0, 0);
+  if (id === "notes") {
+    allNotes();
+    return;
+  }
   if (n < 0) {
     document.title = "Linear algebra you can hear";
     home();

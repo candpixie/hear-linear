@@ -3,5 +3,30 @@ const NOTES = {
     {
       "src": "notes/envelopes-1.jpg"
     }
+  ],
+  "chords": [
+    {
+      "src": "notes/chords-1.jpg"
+    }
+  ],
+  "subspaces": [
+    {
+      "src": "notes/subspaces-1.jpg"
+    }
+  ],
+  "sort": [
+    {
+      "src": "notes/sort-1.jpg"
+    }
+  ],
+  "models": [
+    {
+      "src": "notes/models-1.jpg"
+    }
+  ],
+  "string": [
+    {
+      "src": "notes/string-1.jpg"
+    }
   ]
 };
