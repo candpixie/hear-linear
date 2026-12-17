@@ -14,6 +14,11 @@ const NOTES = {
       "src": "notes/subspaces-1.jpg"
     }
   ],
+  "transpose": [
+    {
+      "src": "notes/transpose-1.jpg"
+    }
+  ],
   "sort": [
     {
       "src": "notes/sort-1.jpg"
